@@ -6,6 +6,7 @@ variables:
   # GitLab 프로젝트의 CI/CD 설정에서 변수로 설정해주세요.
   # 예: "your-front-demo-project-dev-bucket"
   S3_BUCKET_NAME_DEV: "sohyun-front-demo-project-dev-bucket"
+  S3_BUCKET_NAME_DOCS_DEV: "sohyun-front-demo-project-dev-bucket-docs"
   # GitLab 프로젝트의 CI/CD 설정에서 변수로 설정해주세요.
   # 예: "E1SBCZFNBQHGS3"
   CLOUDFRONT_DISTRIBUTION_ID_DEV: ""
@@ -25,6 +26,21 @@ build_frontend:
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
 
+build_docs:
+  stage: build
+  image: node:20 # 최신 Node.js 이미지 사용
+  script:
+    - echo "Starting docs build process..."
+    - npm install
+    - npm run docs:build # 'npm run docs:build' 스크립트 실행
+    - echo "Docs build finished."
+  artifacts:
+    paths:
+      - docs/.vitepress/dist/ # VitePress 빌드 결과물 경로
+    expire_in: 1 hour # 아티팩트 보관 기간
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+
 deploy_to_s3_dev:
   stage: deploy
   image:
@@ -38,5 +54,21 @@ deploy_to_s3_dev:
     - echo "S3 sync finished. Starting CloudFront invalidation..."
   dependencies:
     - build_frontend # build_frontend 작업의 아티팩트에 의존
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+
+deploy_docs_to_s3_dev:
+  stage: deploy
+  image:
+    name: amazon/aws-cli:2.15.50
+    entrypoint: [""] # 기본 entrypoint 오버라이드
+  script:
+    - echo "Starting docs deployment to S3 (dev branch)..."
+    # S3_BUCKET_NAME_DOCS_DEV, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION 변수는
+    # GitLab 프로젝트의 CI/CD 설정에 구성되어야 합니다.
+    - aws s3 sync ./docs/.vitepress/dist s3://$S3_BUCKET_NAME_DOCS_DEV --delete
+    - echo "Docs S3 sync finished."
+  dependencies:
+    - build_docs # build_docs 작업의 아티팩트에 의존
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
