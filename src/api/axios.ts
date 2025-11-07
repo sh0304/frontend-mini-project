@@ -1,0 +1,27 @@
+import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios';
+
+// Axios 인스턴스 생성
+const api: AxiosInstance = axios.create({
+  baseURL: 'http://localhost:8080/api',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// 응답 인터셉터
+api.interceptors.response.use(
+  (response: AxiosResponse) => {
+    return response;
+  },
+  async (error) => {
+    // 에러 메시지 처리
+    const err = error as AxiosError<{ message?: string }>;
+    const errorMessage = err.response?.data?.message || '오류가 발생했습니다.';
+    console.error('API Error:', err, errorMessage);
+
+    return Promise.reject(error);
+  }
+);
+
+export default api;

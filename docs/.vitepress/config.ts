@@ -1,14 +1,14 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig } from 'vitepress';
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Vue.js",
-  description: "",
+  title: 'Vue.js',
+  description: '',
   vite: {
     server: {
       port: 3001,
       host: true,
-    }
+    },
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
@@ -24,8 +24,8 @@ export default defineConfig({
           { text: 'props와 emit', link: '/props-emit' },
           { text: '상태 관리', link: '/state-management' },
           { text: '마무리', link: '/overview' },
-        ]
-      }
+        ],
+      },
     ],
-  }
-})
+  },
+});
