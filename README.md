@@ -19,12 +19,12 @@
 
 - **Framework**: Vue.js 3
 - **Language**: TypeScript
-- **Build Tool**: Vite
-- **UI Library**: Element Plus
 - **Styling**: Tailwind CSS
+- **UI Library**: Element Plus
 - **State Management**: Pinia
 - **Routing**: Vue Router
 - **API Client**: Axios
+- **Build Tool**: Vite
 
 ## 실행 방법
 
@@ -37,7 +37,6 @@
     ```shell
     npm run dev
     ```
-    서버가 실행되면 터미널에 표시되는 주소(예: `http://localhost:5173`)로 접속할 수 있습니다.
 
 3.  **프로덕션 빌드**
     ```shell
@@ -60,7 +59,7 @@
 
 ## 문서 (VitePress)
 
-이 Vue에 관한 개념 설명은 VitePress를 사용하여 문서를 관리하였습니다.
+Vue에 관한 개념 설명은 VitePress를 사용하여 문서를 관리하였습니다.
 `docs` 디렉토리에서 관련 파일들을 확인할 수 있습니다.
 
 1.  **문서 개발 서버 실행**
