@@ -23,7 +23,6 @@ const openSurveyResult = (surveyId: number) => {
   router.push(`/backoffice/survey/result/${surveyId}`);
 };
 
-
 onMounted(() => {
   fetchSurveyList();
 });

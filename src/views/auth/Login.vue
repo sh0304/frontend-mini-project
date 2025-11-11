@@ -20,11 +20,9 @@ const loginForm = reactive<LoginForm>({
 });
 
 // 모드에 따른 텍스트
-const title = computed(() => 
-  isAdminMode.value ? '관리자 로그인' : '설문 시스템'
-);
+const title = computed(() => (isAdminMode.value ? '관리자 로그인' : '설문 시스템'));
 
-const subTitle = computed(() => 
+const subTitle = computed(() =>
   isAdminMode.value ? '관리자 전용 페이지입니다.' : '투표에 참여하세요!'
 );
 
