@@ -180,7 +180,7 @@ const isVisible = ref(false)
 
 ### `v-if` vs `v-show` 비교
 
-| 특징 | `v-if` | `v-show` |
+| 특징 | v-if | v-show |
 |------|--------|----------|
 | **DOM 렌더링** | 조건이 false면 DOM에서 제거 | 항상 DOM에 존재 |
 | **CSS 처리** | - | `display: none` 사용 |
@@ -289,8 +289,6 @@ function increment() {
 </template>
 ```
 
----
-
 ### 이벤트 객체 접근
 
 ```vue
@@ -358,7 +356,7 @@ const message = ref('안녕하세요')
 
 ---
 
-## Vue 렌더링 메커니즘
+## Vue 렌더링 과정
 
 템플릿이 화면에 그려지는 과정을 확인해보겠습니다.
 
@@ -504,10 +502,13 @@ pElement.textContent = "1"
 
 ---
 
-## Vue의 최적화 기법
+## Vue 컴파일 최적화
 
-### 1. 정적 콘텐츠는 한 번만 생성
+Vue 컴파일러는 빌드 시점에 템플릿을 분석해서 런타임 성능을 최적화합니다.
 
+### 1. 정적 호이스팅 (Static Hoisting)
+
+변하지 않는 요소는 렌더 함수 밖으로 추출해서 한 번만 생성합니다.
 ```vue
 <template>
   <div>
@@ -521,10 +522,9 @@ pElement.textContent = "1"
 </template>
 ```
 
-#### 컴파일 시 최적화
-
+#### 컴파일 결과
 ```js
-// 정적 부분은 상수로 추출
+// 정적 요소는 상수로 추출 (한 번만 생성)
 const _hoisted_1 = createElementVNode("h1", null, "고정된 제목")
 const _hoisted_2 = createElementVNode("nav", null, [
   createElementVNode("a", { href: "/" }, "홈"),
@@ -535,17 +535,16 @@ function render() {
   return createElementVNode("div", null, [
     _hoisted_1,  // 재사용
     _hoisted_2,  // 재사용
-    createElementVNode("p", null, dynamicText)  // 매번 생성
+    createElementVNode("p", null, dynamicText)  // 매번 새로 생성
   ])
 }
 ```
 
-`_hoisted_1`과 `_hoisted_2`는 **한 번만 생성**되고 계속 재사용됩니다.
+렌더 함수가 실행될 때마다 `_hoisted_1`, `_hoisted_2`는 **재사용**되고, 동적인 부분만 새로 생성됩니다.
 
-### 2. 동적 부분 표시 (Patch Flags)
+### 2. 패치 플래그 (Patch Flags)
 
-Vue는 컴파일 시 어떤 부분이 동적인지 표시합니다.
-
+컴파일 시점에 어떤 속성이 동적인지 표시해둡니다.
 ```vue
 <template>
   <div :class="{ active }">{{ text }}</div>
@@ -553,19 +552,31 @@ Vue는 컴파일 시 어떤 부분이 동적인지 표시합니다.
 ```
 
 #### 컴파일 결과
-
 ```js
 function render() {
   return createElementVNode("div", {
     class: normalizeClass({ active })
-  }, text, 3)  // ← 숫자 3은 "class와 text가 동적"이라는 표시
+  }, text, 8)
+  //       ↑ 패치 플래그 (이 요소는 class와 text만 확인하면 됨)
 }
 ```
 
-이 숫자는 **패치 플래그**(Patch Flag)로, 업데이트 시 Vue가 확인해야 할 항목을 알려줍니다.
+업데이트 시 Vue는 패치 플래그를 보고 **해당 속성만** 확인합니다.
 
-### 3. 동적 노드만 추적
+::: details 패치 플래그
+**패치 플래그 종류**
+```js
+1   // TEXT - 텍스트 내용만 동적
+2   // CLASS - class만 동적
+4   // STYLE - style만 동적
+8   // PROPS - 다른 props가 동적
+16  // FULL_PROPS - key를 포함한 props가 동적
+```
+::: 
 
+### 3. 블록 트리 (Block Tree)
+
+동적 노드만 배열로 추적해서 업데이트 시 전체 트리를 순회하지 않습니다.
 ```vue
 <template>
   <div>
@@ -583,52 +594,14 @@ function render() {
 </template>
 ```
 
-Vue는 컴파일 시 동적 노드만 배열로 추적합니다:
-
+#### 컴파일 결과
 ```js
-const dynamicNodes = [
-  pElement  // {{ content }}가 있는 <p> 요소만
+// Vue가 추적하는 동적 노드 배열
+const dynamicChildren = [
+  pElement  // {{ content }}가 있는 만 추적
 ]
 ```
 
-#### 업데이트 시
-
+업데이트 시:
 - 전체 DOM 트리를 순회하지 않음
-- `dynamicNodes` 배열의 요소만 확인
-
----
-
-## 실제 컴파일 결과 확인하기
-
-[Vue 공식 템플릿 탐색기](https://play.vuejs.org/)에서 직접 확인할 수 있습니다.
-
-### 예제 코드
-
-```vue
-<template>
-  <div>
-    <h1>{{ title }}</h1>
-    <button @click="count++">{{ count }}</button>
-  </div>
-</template>
-```
-
-### 실제 컴파일 결과
-
-```js
-import { 
-  createElementVNode as _createElementVNode, 
-  toDisplayString as _toDisplayString, 
-  openBlock as _openBlock, 
-  createElementBlock as _createElementBlock 
-} from "vue"
-
-export function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return (_openBlock(), _createElementBlock("div", null, [
-    _createElementVNode("h1", null, _toDisplayString(_ctx.title), 1 /* TEXT */),
-    _createElementVNode("button", {
-      onClick: _cache[0] || (_cache[0] = $event => (_ctx.count++))
-    }, _toDisplayString(_ctx.count), 9 /* TEXT, PROPS */)
-  ]))
-}
-```
+- `dynamicChildren` 배열의 요소만 확인

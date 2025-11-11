@@ -22,7 +22,8 @@ const emits = defineEmits<{
 }>();
 /*
 defineModel은 자동으로 양방향 바인딩을 처리합니다.
-별도의 emit 호출 없이 값이 변경되면 자동으로 부모에게 전달됩니다.
+- props와 emit을 자동으로 처리해줍니다.
+- 별도의 emit 호출 없이 값이 변경되면 자동으로 부모에게 전달됩니다.
 */
 const searchWord = defineModel<string>('search', { default: '' });
 const activeTab = defineModel<string>('activeTab', { default: TAB_STATUS.ALL });

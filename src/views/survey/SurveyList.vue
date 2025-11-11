@@ -9,7 +9,6 @@ import SurveyListLayout from '@/components/survey/SurveyListLayout.vue';
 import { useSurveyFilter } from '@/composable/useSurveyFilter';
 import { useSurveyStore } from '@/stores/surveyStore';
 import { USER_ROLE } from '@/utils/util';
-import { ElMessage } from 'element-plus';
 import { storeToRefs } from 'pinia';
 import { onActivated, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -26,21 +25,13 @@ const openSurveyDetail = (surveyId: number) => {
   router.push(`/survey/${surveyId}`);
 };
 
-const onLoadSurveyList = async () => {
-  try {
-    await fetchSurveyList();
-  } catch {
-    ElMessage.error('설문 목록을 불러오는데 실패하였습니다.');
-  }
-};
-
 onMounted(() => {
-  onLoadSurveyList();
+  fetchSurveyList();
 });
 
 onActivated(() => {
   if (route.query.refresh === 'true') {
-    onLoadSurveyList();
+    fetchSurveyList();
   }
 });
 </script>

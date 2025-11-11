@@ -1,4 +1,5 @@
 # Computed와 Watch
+Vue는 반응형 데이터의 변화를 감지하고 처리하는 두 가지 기능인 computed와 watch를 제공합니다.
 
 ## Computed (계산된 속성)
 - 반응형 데이터를 기반으로 새로운 값을 계산하여 반환합니다.
@@ -326,7 +327,7 @@ state.user.settings.theme = 'light'  // 이제 감지됨!
 import { ref, watch } from 'vue'
 
 const question = ref('')
-const answer = ref('질문에는 보통 물음표가 들어 있습니다. ;-)')
+const answer = ref('')
 const loading = ref(false)
 
 // watch: 반응형 상태 변경 시 콜백 실행

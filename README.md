@@ -47,15 +47,19 @@
 
 주요 디렉토리 구조는 다음과 같습니다.
 
--   `src/api`: 백엔드 API 연동을 위한 Axios 인스턴스 및 API 함수 정의
--   `src/router`: Vue Router를 사용한 페이지 라우팅 설정
--   `src/layouts`: 페이지의 전체적인 레이아웃을 정의하는 컴포넌트
--   `src/views`: 라우터에 연결되는 페이지 레벨의 컴포넌트
--   `src/components`: 여러 페이지에서 재사용되는 공통 컴포넌트
--   `src/composables`: 재사용 가능한 로직을 캡슐화한 함수
--   `src/stores`: Pinia를 사용한 전역 상태 관리
--   `src/types`: 프로젝트에서 사용되는 TypeScript 타입 정의
--   `src/utils`: 유틸리티 함수
+```
+.
+├── src
+│   ├── api/             # 백엔드 API 연동을 위한 Axios 인스턴스 및 API 함수 정의
+│   ├── router/          # Vue Router를 사용한 페이지 라우팅 설정
+│   ├── layouts/         # 페이지의 전체적인 레이아웃을 정의하는 컴포넌트
+│   ├── views/           # 라우터에 연결되는 페이지 레벨의 컴포넌트
+│   ├── components/      # 여러 페이지에서 재사용되는 공통 컴포넌트
+│   ├── composables/     # 재사용 가능한 로직을 캡슐화한 함수
+│   ├── stores/          # Pinia를 사용한 전역 상태 관리
+│   ├── types/           # 프로젝트에서 사용되는 TypeScript 타입 정의
+│   └── utils/           # 유틸리티 함수
+```
 
 ## 문서 (VitePress)
 
