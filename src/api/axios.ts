@@ -2,8 +2,8 @@ import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios
 
 // Axios 인스턴스 생성
 const api: AxiosInstance = axios.create({
-  // baseURL: 'http://15.165.180.203:8028/api',
-  baseURL: 'http://localhost:8080/api', // localhost
+  baseURL: 'http://15.165.180.203:8028/api',
+  // baseURL: 'http://localhost:8080/api', // localhost
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
