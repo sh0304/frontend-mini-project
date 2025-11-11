@@ -1,16 +1,11 @@
 import { useUserStore } from '@/stores/userStore';
-import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 
 const routes: RouteRecordRaw[] = [
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/auth/UserLogin.vue'),
-  },
-  {
-    path: '/backoffice/login',
-    name: 'BackofficeLogin',
-    component: () => import('@/views/auth/BackofficeLogin.vue'),
+    component: () => import('@/views/auth/Login.vue'),
   },
   {
     path: '/',
@@ -49,29 +44,28 @@ const routes: RouteRecordRaw[] = [
 ];
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes,
 });
 
 // Navigation Guard - 로그인 체크
 router.beforeEach((to, _from, next) => {
   const userStore = useUserStore();
-  const isLoginPage = to.path === '/login' || to.path === '/backoffice/login';
+  const isLoginPage = to.path === '/login';
 
-  // 로그인 페이지는 항상 접근 허용
+  // 로그인 페이지는 접근 허용
   if (isLoginPage) {
     next();
     return;
   }
 
-  // 인증되지 않은 경우 로그인 페이지로 이동
+  // 인증 안 되면 로그인 페이지로 이동
   if (!userStore.isLoggedIn) {
-    const loginPath = to.path.startsWith('/backoffice') ? '/backoffice/login' : '/login';
-    next(loginPath);
+    next('/login');
     return;
   }
 
-  // 인증된 경우 정상 진행
+  /// 인증되면 정상 진행
   next();
 });
 

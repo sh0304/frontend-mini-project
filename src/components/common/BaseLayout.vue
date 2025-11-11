@@ -15,7 +15,12 @@ const { logout } = useUserStore();
 const { user } = storeToRefs(useUserStore());
 
 const handleLogout = () => {
-  logout(user.value?.userRole ?? USER_ROLE.USER);
+  logout();
+  if (user.value?.userRole === USER_ROLE.ADMIN) {
+    router.push('/backoffice/login');
+  } else {
+    router.push('/login');
+  }
 };
 
 const onDirectHome = () => {

@@ -3,13 +3,12 @@ import SurveyCard from '@/components/survey/SurveyCard.vue';
 import SurveyListLayout from '@/components/survey/SurveyListLayout.vue';
 import { useSurveyFilter } from '@/composable/useSurveyFilter';
 import { useSurveyStore } from '@/stores/surveyStore';
-
 import { USER_ROLE } from '@/utils/util';
-import { ElMessage } from 'element-plus';
 import { storeToRefs } from 'pinia';
-import { onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { onActivated, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
+const route = useRoute();
 const router = useRouter();
 const { fetchSurveyList } = useSurveyStore();
 const { surveyList } = storeToRefs(useSurveyStore());
@@ -24,16 +23,15 @@ const openSurveyResult = (surveyId: number) => {
   router.push(`/backoffice/survey/result/${surveyId}`);
 };
 
-const onLoadSurveyList = async () => {
-  try {
-    await fetchSurveyList();
-  } catch {
-    ElMessage.error('설문 목록을 불러오는데 실패하였습니다.');
-  }
-};
 
 onMounted(() => {
-  onLoadSurveyList();
+  fetchSurveyList();
+});
+
+onActivated(() => {
+  if (route.query.refresh === 'true') {
+    fetchSurveyList();
+  }
 });
 </script>
 

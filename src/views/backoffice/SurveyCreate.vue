@@ -93,7 +93,7 @@ const handleSubmit = async () => {
   if (response && response.status === 201) {
     initFormData();
     ElMessage.success('설문이 등록되었습니다');
-    router.push('/backoffice/survey');
+    router.push({ path: '/backoffice/survey', query: { refresh: 'true' } });
   }
 };
 

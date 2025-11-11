@@ -4,10 +4,8 @@ import { USER_ROLE } from '@/utils/util';
 import { ElMessage } from 'element-plus';
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { useRouter } from 'vue-router';
 
 export const useUserStore = defineStore('user', () => {
-  const router = useRouter();
   const user = ref<UserInfo | null>(null);
 
   // 관리자 로그인
@@ -21,9 +19,10 @@ export const useUserStore = defineStore('user', () => {
       user.value = userData;
 
       ElMessage.success(`성공적으로 로그인되었습니다.`);
-      router.push('/backoffice/survey');
+      return true;
     } catch {
       user.value = null;
+      return false;
     }
   };
 
@@ -34,28 +33,24 @@ export const useUserStore = defineStore('user', () => {
       user.value = userData;
 
       ElMessage.success(`환영합니다! ${userData.userName}님😊`);
-      router.push('/');
+      return true;
     } catch {
       user.value = null;
+      return false;
     }
   };
 
   // 로그아웃
-  const logout = (role: UserRole) => {
+  const logout = () => {
     user.value = null;
-    if (role === USER_ROLE.ADMIN) {
-      router.push('/backoffice/login');
-    } else {
-      router.push('/login');
-    }
   };
 
   // 로그인
   const login = async ({ data, role }: { data: LoginForm; role: UserRole }) => {
     if (role === USER_ROLE.ADMIN) {
-      await fetchLoginAdmin(data);
+      return await fetchLoginAdmin(data);
     } else {
-      await fetchLoginUser(data);
+      return await fetchLoginUser(data);
     }
   };
 
