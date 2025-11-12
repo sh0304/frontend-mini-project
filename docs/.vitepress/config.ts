@@ -23,7 +23,7 @@ export default defineConfig({
           { text: 'ref와 reactive', link: '/reactive-system' },
           { text: 'computed와 watch', link: '/computed-watch' },
           { text: '템플릿 문법', link: '/template-syntax' },
-          { text: '생명주기', link: '/life-cycle' },
+          { text: '라이프사이클', link: '/life-cycle' },
           { text: 'props와 emit', link: '/props-emit' },
           { text: '상태 관리', link: '/state-management' },
         ],

@@ -90,7 +90,7 @@ defineProps({
 ## Emit (이벤트)
 
 ### 이벤트 발생과 리스닝
-컴포넌트는 내장된 `$emit` 메서드를 사용하여 템플릿 표현식(예: `v-on` 핸들러)에서 직접 커스텀 이벤트를 발생시킬 수 있습니다.
+컴포넌트는 내장된 `emit` 메서드를 사용하여 템플릿 표현식(예: `v-on` 핸들러)에서 직접 커스텀 이벤트를 발생시킬 수 있습니다.
 
 #### 기본 사용법
 ```vue
@@ -136,8 +136,8 @@ function buttonClick() {
 ```
 
 ### 이벤트 네이밍 컨벤션
-- **발생 시**: camelCase 사용
-- **리스닝 시**: kebab-case 사용 권장
+- **자식에서 발생 시**: camelCase 사용
+- **부모에서 수신 시**: kebab-case 사용 권장
 ```vue
 <!-- 자식: camelCase -->
 <button @click="$emit('someEvent')">Click</button>

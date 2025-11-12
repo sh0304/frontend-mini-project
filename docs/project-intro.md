@@ -26,7 +26,7 @@
 
 #### Backend
 - **Framework & Language**: Java, Spring Boot 3.3
-- **Database**: H2 In-memory DB, JPA
+- **Database**: H2 In-memory DB
 - **API Documentation**: SpringDoc (Swagger UI)
 - **Build Tool**: Gradle
 

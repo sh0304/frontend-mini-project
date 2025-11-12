@@ -66,7 +66,7 @@ const date = ref('2024-01-15')
 
 ## 디렉티브 (Directives)
 
-디렉티브는 `v-` 접두사가 붙은 특수 속성입니다.
+디렉티브는 `v-` 접두사가 붙은 특수 속성으로, DOM에게 동작을 명령하는 Vue의 특별한 문법입니다.
 
 ### 디렉티브 구조
 
@@ -502,11 +502,12 @@ pElement.textContent = "1"
 
 ---
 
-## Vue 컴파일 최적화
+::: details Vue 컴파일 최적화
+### Vue 컴파일 최적화
 
 Vue 컴파일러는 빌드 시점에 템플릿을 분석해서 런타임 성능을 최적화합니다.
 
-### 1. 정적 호이스팅 (Static Hoisting)
+#### 1. 정적 호이스팅 (Static Hoisting)
 
 변하지 않는 요소는 렌더 함수 밖으로 추출해서 한 번만 생성합니다.
 ```vue
@@ -522,7 +523,7 @@ Vue 컴파일러는 빌드 시점에 템플릿을 분석해서 런타임 성능�
 </template>
 ```
 
-#### 컴파일 결과
+**컴파일 결과**
 ```js
 // 정적 요소는 상수로 추출 (한 번만 생성)
 const _hoisted_1 = createElementVNode("h1", null, "고정된 제목")
@@ -542,7 +543,7 @@ function render() {
 
 렌더 함수가 실행될 때마다 `_hoisted_1`, `_hoisted_2`는 **재사용**되고, 동적인 부분만 새로 생성됩니다.
 
-### 2. 패치 플래그 (Patch Flags)
+#### 2. 패치 플래그 (Patch Flags)
 
 컴파일 시점에 어떤 속성이 동적인지 표시해둡니다.
 ```vue
@@ -551,7 +552,7 @@ function render() {
 </template>
 ```
 
-#### 컴파일 결과
+**컴파일 결과**
 ```js
 function render() {
   return createElementVNode("div", {
@@ -563,7 +564,6 @@ function render() {
 
 업데이트 시 Vue는 패치 플래그를 보고 **해당 속성만** 확인합니다.
 
-::: details 패치 플래그
 **패치 플래그 종류**
 ```js
 1   // TEXT - 텍스트 내용만 동적
@@ -572,9 +572,9 @@ function render() {
 8   // PROPS - 다른 props가 동적
 16  // FULL_PROPS - key를 포함한 props가 동적
 ```
-::: 
 
-### 3. 블록 트리 (Block Tree)
+
+#### 3. 블록 트리 (Block Tree)
 
 동적 노드만 배열로 추적해서 업데이트 시 전체 트리를 순회하지 않습니다.
 ```vue
@@ -594,7 +594,7 @@ function render() {
 </template>
 ```
 
-#### 컴파일 결과
+**컴파일 결과**
 ```js
 // Vue가 추적하는 동적 노드 배열
 const dynamicChildren = [
@@ -605,3 +605,5 @@ const dynamicChildren = [
 업데이트 시:
 - 전체 DOM 트리를 순회하지 않음
 - `dynamicChildren` 배열의 요소만 확인
+
+:::

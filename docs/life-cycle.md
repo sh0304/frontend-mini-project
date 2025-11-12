@@ -1,15 +1,15 @@
-# 생명주기 훅
+# 라이프사이클
 
 Vue 컴포넌트는 생성부터 소멸까지 단계를 거치며, 이를 **컴포넌트의 생명주기**(Lifecycle)라고 합니다.<br>
-Vue는 각 단계에서 특정 코드를 실행할 수 있도록 **생명주기 훅**(Lifecycle Hooks)을 제공합니다.
+Vue는 각 단계에서 특정 코드를 실행할 수 있도록 **라이프사이클 훅**(Lifecycle Hooks)을 제공합니다.
 
-## 생명주기 다이어그램
+## 다이어그램
 
 Vue 컴포넌트의 생명주기는 크게 생성(Creation), 장착(Mounting), 업데이트(Updating), 소멸(Unmounting)의 네 단계로 나뉩니다.
 
 ![Vue Lifecycle Diagram](images/life-cycle.png)
 
-## 주요 생명주기 훅
+## 주요 라이프사이클 훅
 
 | 훅 | 설명 |
 | --- | --- |

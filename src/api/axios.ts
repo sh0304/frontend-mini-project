@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios';
 
+/* Axios: HTTP 통신을 쉽게 만들어주는 Promise 기반 라이브러리 */
 // Axios 인스턴스 생성
 const api: AxiosInstance = axios.create({
   baseURL: 'http://15.165.180.203:8028/api',

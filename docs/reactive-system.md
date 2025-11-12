@@ -10,10 +10,9 @@ Composition API에서는 `ref()`와 `reactive()` 함수를 사용하여 반응�
 
 ### 주요 특징
 
-- **타입 지원**: 원시 타입(string, number, boolean)과 객체 타입 모두 사용 가능
-- **깊은 반응성**: 원시적인 값을 담을 수 있으며, 자신의 값을 깊게 반응형으로 만듦
-- **접근 방식**: `.value`를 통해 값에 접근하고 수정
-- **템플릿 자동 언래핑**: 템플릿에서는 `.value`가 자동으로 언래핑되어 사용
+- 원시 타입(string, number, boolean)과 객체 타입 모두 사용 가능합니다.
+- 원시적인 값을 담을 수 있으며, 자신의 값을 깊게 반응형으로 만듭니다.
+- `.value`를 통해 값에 접근하고 수정할 수 있습니다.
 
 ### 기본 사용법
 
@@ -49,14 +48,14 @@ ref로 만든 객체는 다음과 같이 반환됩니다.
 ![ref 구조](images/ref.png)
 
 
-템플릿에서 `ref`를 사용하고 값을 변경하면, Vue는 변경을 자동으로 감지하고 DOM을 업데이트합니다. 
+`ref`를 사용하고 값을 변경하면, Vue는 변경을 자동으로 감지하고 DOM을 업데이트합니다. 
 
 이는 **의존성 추적 기반의 반응성 시스템** 덕분입니다.
 
 #### 동작 과정
 
-1. **렌더링 시**: 컴포넌트가 처음 렌더링될 때, Vue는 렌더링에 사용된 모든 ref를 추적
-2. **변경 감지**: ref가 변경되면, 이를 추적 중인 컴포넌트에 재렌더링을 트리거
+1. 컴포넌트가 처음 렌더링될 때, Vue는 렌더링에 사용된 모든 ref를 추적
+2. ref가 변경되면, 이를 추적 중인 컴포넌트에 재렌더링을 트리거
 
 ### 왜 `.value`로 사용될까?
 
@@ -122,11 +121,9 @@ Vue는 `.value`를 통해 내부적으로:
 
 ### 주요 특징
 
-- **타입 제한**: 객체 타입에만 동작 (원시 타입은 사용 불가)
-- **Proxy 기반**: 반응형 객체는 JavaScript Proxy이며, 일반 객체처럼 동작
-- **직접 접근**: `.value` 없이 직접 속성에 접근 가능
-- **자동 추적**: Vue가 반응성 추적 및 트리거를 위해 모든 속성 접근과 변경을 가로챔
-- **Proxy 반환**: 반환되는 값은 원본 객체의 Proxy이며, 원본 객체와 같지 않음
+- 객체 타입에만 동작하며, 원시 타입은 사용할 수 없습니다.
+- Proxy 기반 객체이며, 일반 객체처럼 동작합니다.
+- `.value` 없이 직접 속성에 접근 가능합니다.
 
 ### 기본 사용법
 
@@ -156,7 +153,7 @@ const user = { name: 'John', age: 25 }
 user.age = 26 // 변경을 알 수 없음
 ```
 
-Proxy는 대상 객체를 감싸 기본 동작을 가로채 특별한 동작으로 가미시키는 대리인 역할을 합니다. <br>
+Proxy는 대상 객체를 감싸 기본 동작을 가로채 특별한 동작을 추가하는 대리인 역할을 합니다. <br>
 Proxy를 사용하면 Proxy에 감싸져 있는 원본 객체를 접근하기 위해 Proxy를 무조건 거쳐야 합니다.
 ```js
 const proxy = new Proxy(원본객체, {
@@ -252,10 +249,11 @@ count.value++  // 이제 반응형!
 > 이러한 한계로 인해 반응형 상태를 선언할 때는 `ref()`를 기본 API로 사용하는 것을 권장합니다.
 
 ---
+::: details 더보기
 
-## Vue의 반응성 동작 방식
+### Vue의 반응성 동작 방식
 
-### 순수 JavaScript의 한계
+#### 순수 JavaScript의 한계
 
 ```javascript
 let count = 0
@@ -269,7 +267,7 @@ function updateUI() {
 updateUI()  // 매번 수동 호출!
 ```
 
-### Vue의 자동 반응성
+#### Vue의 자동 반응성
 
 ```vue
 <template>
@@ -284,7 +282,7 @@ const count = ref(0)
 </script>
 ```
 
-### Vue 내부 동작
+#### Vue 내부 동작
 
 JavaScript에서 속성 접근을 가로채는 방법은 **getter/setter** 와 **Proxy**가 있습니다.
 
@@ -296,7 +294,7 @@ Vue는:
 아래는 Vue 3에서 `ref()`와 `reactive()`가 어떻게 동작하는지 보여주는 의사 코드입니다.
 
 
-### `ref()` 구현
+#### `ref()` 구현
 
 ```javascript
 function ref(value) {
@@ -314,7 +312,7 @@ function ref(value) {
 }
 ```
 
-### `reactive()` 구현
+#### `reactive()` 구현
 
 ```javascript
 function reactive(obj) {
@@ -332,7 +330,7 @@ function reactive(obj) {
 }
 ```
 
-### Track - 속성을 읽을 때
+#### Track - 속성을 읽을 때
 
 `track()` 함수는 누가 이 데이터를 사용하고 있는지 기록하는 함수입니다.
 
@@ -354,7 +352,6 @@ function track(target, key) {
 }
 ```
 
-::: details 더보기
 - `getSubscribersForProperty()` 함수
 : 특정 객체의 특정 속성을 사용하는 구독자 목록을 가져옵니다.
 
@@ -385,7 +382,6 @@ function getSubscribersForProperty(target, key) {
   return dep
 }
 ```
-:::
 
 #### 저장 구조
 
@@ -473,4 +469,5 @@ count.value++
 <template>
   <p>Count: {{ count }}</p>
 </template>
-```
+``` 
+:::

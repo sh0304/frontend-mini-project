@@ -115,7 +115,7 @@ function doubledMethod() {
   </div>
 </template>
 ```
----
+
 ### Computed 사용법
 
 **1. 순수 계산만 수행할 때 사용해야 합니다.**
@@ -148,6 +148,7 @@ const sortedNumbers = computed(() => {
 // ✅ 소스 상태를 변경
 numbers.value.push(4)
 ```
+---
 
 ## Watch(감시자)
 - 하나 이상의 반응형 데이터 소스를 감시하고, 소스가 변경될 때 콜백 함수를 호출합니다.
@@ -182,21 +183,7 @@ watch(x, (newX) => {
 })
 ```
 
-#### 2. Getter 함수
-
-```javascript
-const x = ref(0)
-const y = ref(0)
-
-watch(
-  () => x.value + y.value,
-  (sum) => {
-    console.log(`x + y의 합은: ${sum}`)
-  }
-)
-```
-
-#### 3. 여러 소스의 배열
+#### 2. 여러 소스의 배열
 
 ```javascript
 const x = ref(0)
@@ -207,7 +194,7 @@ watch([x, () => y.value], ([newX, newY]) => {
 })
 ```
 
-#### 4. Reactive 객체의 속성 감시
+#### 3. Reactive 객체의 속성 감시
 
 ```javascript
 const obj = reactive({ count: 0 })
@@ -379,7 +366,7 @@ watch(
   { immediate: true }
 )
 
-// ✅ watchEffect - 자동 추적 + 즉시 실행
+// ✅ watchEffect - todoId 자동 추적 + 즉시 실행
 watchEffect(async () => {
   const response = await fetch(`/api/todos/${todoId.value}`)
   data.value = await response.json()
@@ -394,15 +381,3 @@ watchEffect(async () => {
 | 실행 시점 | 지연 (immediate 옵션 필요) | 즉시 실행 |
 | 이전 값 접근 | ✅ 가능 | ❌ 불가능 |
 | 정밀한 제어 | ✅ | ❌ |
-
-## Computed vs Watch
-
-### 언제 Computed와 Watch를 사용할까?
-
-| 상황 | 사용 | 예제 |
-|------|------|------|
-| 다른 데이터로부터 값을 계산 | Computed | 필터링, 정렬, 포맷팅 |
-| 복잡한 계산 캐싱 | Computed | 대용량 데이터 처리 |
-| 데이터 변경 시 API 호출 | Watch | 검색어 변경 시 API 요청 |
-| 데이터 변경 시 DOM 조작 | Watch | 스크롤 위치 조정 |
-| 로컬 스토리지 저장 | Watch | 설정 변경 시 저장 |
