@@ -95,8 +95,8 @@ class SurveyDetail {
 ### Vue
 ```vue
 <template>
-  <!-- 검색 결과가 있을 때 -->
-  <template v-if="filteredList.length">
+  <!-- 값이 있을 때 -->
+  <template v-if="surveyList.length">
     <survey-card
       v-for="survey in filteredList"
       :key="survey.id"
@@ -104,9 +104,9 @@ class SurveyDetail {
     />
   </template>
   
-  <!-- 검색 결과가 없을 때 -->
+  <!-- 값이 없을 때 -->
   <template v-else>
-    <el-empty description="검색 결과가 없습니다." />
+    <el-empty description="설문 목록이 없습니다." />
   </template>
 </template>
 ```
@@ -135,7 +135,7 @@ class SurveyList {
     } else {
       const empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = '검색 결과가 없습니다.';
+      empty.textContent = '설문 목록이 없습니다.';
       container.appendChild(empty);
     }
   }

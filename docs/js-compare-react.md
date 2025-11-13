@@ -128,7 +128,7 @@ return (
 ### Vue
 ```vue
 <template>
-  <template v-if="filteredList.length">
+  <template v-if="surveyList.length">
     <survey-card
       v-for="survey in filteredList"
       :key="survey.id"
@@ -137,7 +137,7 @@ return (
   </template>
   
   <template v-else>
-    <el-empty description="검색 결과가 없습니다." />
+    <el-empty description="설문 목록이 없습니다." />
   </template>
 </template>
 ```
@@ -147,7 +147,7 @@ return (
 ```tsx
 return (
   <>
-    {filteredList.length ? (
+    {surveyList.length ? (
       filteredList.map(survey => (
         <SurveyCard
           key={survey.id}
@@ -155,7 +155,7 @@ return (
         />
       ))
     ) : (
-      <Empty description="검색 결과가 없습니다." />
+      <Empty description="설문 목록이 없습니다." />
     )}
   </>
 );
