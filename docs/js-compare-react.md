@@ -405,34 +405,6 @@ const Component = React.memo(({ data }) => {
 - 의존성 배열 관리 필요
 - 불필요한 리렌더링 방지를 위한 추가 작업
 
-#### 4. TypeScript 지원
-
-**Vue**
-- `<script setup lang="ts">`로 전환 간단
-- `defineProps`, `defineEmits`의 타입 추론이 강력
-- 템플릿 내부에서 타입 체크 제한적
-- Volar 플러그인으로 개선됨
-
-**React**
-- JSX 자체가 TypeScript와 자연스럽게 통합
-- 모든 것이 TypeScript 코드이므로 완벽한 타입 체크
-- Props 타입 정의가 직관적
-- 제네릭 컴포넌트 작성이 용이
-
-#### 5. 학습 곡선
-
-**Vue**
-- HTML, CSS에 익숙하면 빠르게 시작 가능
-- 템플릿 문법이 직관적
-- Options API → Composition API 전환 필요
-- 개념이 점진적으로 도입됨
-
-**React**
-- JavaScript에 익숙해야 함
-- JSX 문법 학습 필요
-- Hooks의 규칙과 클로저 이해 필요
-- 상태 관리, 라우팅 등 추가 학습 필요
-
 :::
 
 ### 정리
