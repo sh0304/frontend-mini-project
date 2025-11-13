@@ -175,16 +175,17 @@ const props = defineProps<{
   role: UserRole;
 }>();
 
-const emit = defineEmits<{
-  clickDetail: [surveyId: number];
-  clickResult: [surveyId: number];
+const emits = defineEmits<{
+  (e: 'clickSurveyDetail', surveyId: number): void;
+  (e: 'clickSurveyResult', surveyId: number): void;
 }>();
+
 </script>
 
 <template>
   <div>
     <h3>{{ survey.title }}</h3>
-    <el-button @click="emit('clickDetail', survey.id)">
+    <el-button @click="emit('clickSurveyDetail', survey.id)">
       상세보기
     </el-button>
   </div>
@@ -207,20 +208,20 @@ const emit = defineEmits<{
 interface SurveyCardProps {
   survey: Survey;
   role: UserRole;
-  onClickDetail: (surveyId: number) => void;
-  onClickResult: (surveyId: number) => void;
+  clickSurveyDetail: (surveyId: number) => void;
+  clickSurveyResult: (surveyId: number) => void;
 }
 
 function SurveyCard({ 
   survey, 
   role, 
-  onClickDetail, 
-  onClickResult 
+  clickSurveyDetail, 
+  clickSurveyResult 
 }: SurveyCardProps) {
   return (
     <div>
       <h3>{survey.title}</h3>
-      <Button onClick={() => onClickDetail(survey.id)}>
+      <Button onClick={() => clickSurveyDetail(survey.id)}>
         상세보기
       </Button>
     </div>
@@ -250,7 +251,7 @@ onMounted(() => {
 
 // route.params.id가 변경될 때마다 실행
 watch(() => route.params.id, (newId) => {
-  fetchData(newId);
+  fetchSurveyDetail(newId);
 }, { immediate: true });
 </script>
 ```
@@ -265,7 +266,7 @@ useEffect(() => {
 
 // params.id가 변경될 때마다 실행
 useEffect(() => {
-  fetchData(params.id);
+  fetchSurveyDetail(params.id);
 }, [params.id]);
 ```
 **useEffect로 모든 사이드 이펙트 처리, 의존성 배열 관리 필요**
@@ -338,7 +339,7 @@ function Counter() {
 
 ::: details 더 알아보기
 
-### Vue와 React 심층 비교
+### Vue와 React 비교
 
 #### 1. 프레임워크 vs 라이브러리
 
@@ -445,6 +446,4 @@ const Component = React.memo(({ data }) => {
 - JavaScript의 완전한 표현력 활용
 - 명시적인 데이터 흐름과 상태 관리
 - 거대한 생태계와 커뮤니티
-- 대규모 프로젝트와 복잡한 상태 관리에 유리
-
-어느 쪽이 더 낫다고 단정하기 어렵지만, 프로젝트의 성격에 따라 더 적합한 프레임워크를 선택하는 것이 중요하다고 생각합니다.
+- 복잡한 상태 관리에 유리
