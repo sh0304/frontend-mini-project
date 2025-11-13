@@ -308,42 +308,6 @@ watch(
 state.user.settings.theme = 'light'  // 이제 감지됨!
 ```
 
-### Watch 사용법
-```vue
-<script setup>
-import { ref, watch } from 'vue'
-
-const question = ref('')
-const answer = ref('')
-const loading = ref(false)
-
-// watch: 반응형 상태 변경 시 콜백 실행
-watch(question, async (newQuestion, oldQuestion) => {
-  if (newQuestion.includes('?')) {
-    loading.value = true
-    answer.value = '생각 중...'
-    
-    try {
-      const res = await fetch('https://yesno.wtf/api')
-      answer.value = (await res.json()).answer
-    } catch (error) {
-      answer.value = '오류! API에 접근할 수 없습니다. ' + error
-    } finally {
-      loading.value = false
-    }
-  }
-})
-</script>
-
-<template>
-  <p>
-    예/아니오로 대답할 수 있는 질문을 해보세요:
-    <input v-model="question" :disabled="loading" />
-  </p>
-  <p>{{ answer }}</p>
-</template>
-```
-
 ---
 
 ### watchEffect

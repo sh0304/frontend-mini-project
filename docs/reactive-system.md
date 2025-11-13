@@ -88,7 +88,7 @@ const obj = {
 }
 
 console.log(obj.count)  // "읽기 감지!" → 0
-obj.count = 5           // "변경 감지!" → UI 업데이트
+obj.count = 5           // "변경 감지!" → 값 업데이트
 ```
 
 Vue의 `ref`는 이러한 **getter/setter의 원리**를 사용합니다.<br>

@@ -45,7 +45,7 @@ const isVoted = computed(() =>
 
 <template>
   <el-text :type="isVoted ? 'primary' : ''">
-    {{ isVoted ? '투표 완료' : '투표 가능' }}
+    {{ isVoted ? '투표가 완료된 설문입니다.' : '🙋‍♀️ 투표 항목을 선택해주세요!' }}
   </el-text>
   <el-radio-group :disabled="isVoted">
     <!-- ... -->
@@ -67,7 +67,7 @@ class SurveyDetail {
   render() {
     const text = document.createElement('span');
     text.className = this.isVoted() ? 'primary' : '';  // 1번 호출
-    text.textContent = this.isVoted() ? '투표 완료' : '투표 가능';  // 2번 호출
+    text.textContent = this.isVoted() ? '투표가 완료된 설문입니다.' : '🙋‍♀️ 투표 항목을 선택해주세요!';  // 2번 호출
 
     const radioGroup = this.createRadioGroup();
     radioGroup.disabled = this.isVoted();  // 3번 호출
@@ -90,92 +90,68 @@ class SurveyDetail {
 
 ---
 
-## 3. 조건부 렌더링 (v-if / v-else)
+## 3. 조건부 & 리스트 렌더링 (v-if / v-for)
 
 ### Vue
 ```vue
 <template>
-  <template v-if="surveyList?.length">
+  <!-- 검색 결과가 있을 때 -->
+  <template v-if="filteredList.length">
     <survey-card
-      v-for="survey in surveyList"
+      v-for="survey in filteredList"
       :key="survey.id"
       :survey="survey"
     />
   </template>
   
+  <!-- 검색 결과가 없을 때 -->
   <template v-else>
-    <el-empty description="설문 목록이 없습니다." />
+    <el-empty description="검색 결과가 없습니다." />
   </template>
 </template>
 ```
-**조건에 따라 자동으로 DOM 추가/제거**
+**조건에 따라 자동으로 DOM 추가/제거, 변경 시 최소한의 DOM만 업데이트**
 
 ### Vanilla JS
 ```javascript
-render() {
-  const container = document.querySelector('.survey-list');
-  container.innerHTML = '';
+class SurveyList {
+  constructor() {
+    this.surveyList = [];
+  }
   
-  // 조건문으로 분기
-  if (this.surveyList?.length) {
-    this.surveyList.forEach(survey => {
-      const card = new SurveyCard({ survey });
-      container.appendChild(card.render());
-    });
-  } else {
-    const empty = document.createElement('div');
-    empty.textContent = '설문 목록이 없습니다.';
-    container.appendChild(empty);
+  render() {
+    const container = document.querySelector('.survey-list');
+    container.innerHTML = ''; // 전체 삭제
+    
+    const filteredList = this.getFilteredList();
+    
+    // 조건부 렌더링
+    if (filteredList.length) {
+      // 리스트 렌더링
+      filteredList.forEach(survey => {
+        const card = new SurveyCard({ survey });
+        container.appendChild(card.render());
+      });
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = '검색 결과가 없습니다.';
+      container.appendChild(empty);
+    }
+  }
+  
+  // 목록이 바뀌어도 전체 재렌더링
+  updateList(newList) {
+    this.surveyList = newList;
+    this.render(); // 전체 DOM 삭제 후 재생성!
   }
 }
-
-// 목록이 바뀌면 수동으로 render() 호출
-updateList(newList) {
-  this.surveyList = newList;
-  this.render();
-}
 ```
-**조건문 + DOM 조작 직접 작성, 상태 변경 시 수동 렌더링**
+**조건문 + 반복문 + DOM 조작 직접 작성, 상태 변경 시 전체 DOM 재생성**
 
 ---
 
-## 4. 리스트 렌더링 (v-for)
-
-### Vue
-```vue
-<template>
-  <survey-card
-    v-for="survey in filteredList"
-    :key="survey.id"
-    :survey="survey"
-  />
-</template>
-```
-**v-for 한 줄, 변경 시 최소한의 DOM만 업데이트**
-
-### Vanilla JS
-```javascript
-render() {
-  const container = document.querySelector('.list');
-  container.innerHTML = ''; // 전체 삭제
-  
-  this.filteredList.forEach(survey => {
-    const card = new SurveyCard({ survey });
-    container.appendChild(card.render());
-  });
-}
-
-// 검색어 한 글자만 바뀌어도 전체 재생성!
-updateSearch(value) {
-  this.searchWord = value;
-  this.render();
-}
-```
-**전체 DOM 삭제 후 재생성**
-
----
-
-## 5. 부모-자식 통신 (Props & Emit)
+## 4. 부모-자식 통신 (Props & Emit)
 
 ### Vue
 ```vue
@@ -270,7 +246,7 @@ class SurveyList {
 
 ---
 
-## 6. 생명주기 관리 (Lifecycle Hooks)
+## 5. 생명주기 관리 (Lifecycle Hooks)
 
 ### Vue
 ```vue

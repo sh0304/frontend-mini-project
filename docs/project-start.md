@@ -33,6 +33,9 @@ Vue 앱을 생성하고 필요한 플러그인을 설치합니다.
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import router from './router';
+import ElementPlus from 'element-plus';
+import 'element-plus/dist/index.css';
+import './style.css';
 import App from './App.vue';
 
 const app = createApp(App);      // Vue 앱 생성
